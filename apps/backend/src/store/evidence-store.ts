@@ -18,6 +18,7 @@ export interface Decision {
   state:
     | 'review_required'
     | 'verified'
+    | 'cancelled'
     | 'in_progress'
     | 'retry_requested'
     | 'provider_changed'
@@ -114,6 +115,11 @@ export class MemoryEvidenceStore implements EvidenceStore {
 export class SqliteEvidenceStore implements EvidenceStore {
   private db?: sqlite3.Database;
   constructor(private filename: string) {}
+
+  databasePath(): string {
+    return this.filename;
+  }
+
   async initialize(): Promise<void> {
     fs.mkdirSync(path.dirname(this.filename), { recursive: true });
     await new Promise<void>((resolve, reject) => {
